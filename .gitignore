@@ -1,0 +1,17 @@
+# Java compiled files
+*.class
+
+# Build directories
+target/
+bin/
+out/
+
+# IDE settings
+.vscode/
+.idea/
+
+# macOS files
+.DS_Store
+
+# Environment variables
+.env
