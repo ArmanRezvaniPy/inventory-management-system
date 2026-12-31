@@ -6,12 +6,12 @@ public class Product {
 
     private final int id;
     private String name;
-    private String category;
+    private Category category;
     private BigDecimal price;
     private int quantity;
 
     //constructor 
-    public Product (int id, String name, String category, BigDecimal price, int quantity ) {
+    public Product (int id, String name, Category category, BigDecimal price, int quantity ) {
 
         if (id <= 0) {
             throw new IllegalArgumentException ("Product ID must be positive.");
@@ -25,7 +25,7 @@ public class Product {
     }
 
     //getters 
-    public int getID () {
+    public int getId () {
         return id;
     }
     
@@ -33,7 +33,7 @@ public class Product {
         return name;
     }
 
-    public String getCategory () {
+    public Category getCategory () {
         return category;
     }
 
@@ -55,10 +55,10 @@ public class Product {
         this.name = name;
     }
 
-    public void setCategory (String category) {
+    public void setCategory (Category category) {
 
-        if (category == null || category.isBlank()) {
-            throw new IllegalArgumentException("Product category cannot be empty.");
+        if (category == null ) {
+            throw new IllegalArgumentException("Product category cannot be null.");
         }
 
         this.category = category;
