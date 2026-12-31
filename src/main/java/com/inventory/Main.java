@@ -4,6 +4,7 @@ import com.inventory.model.Product;
 import com.inventory.model.Category;
 import com.inventory.service.InventoryService;
 import java.math.BigDecimal;
+import java.util.Locale;
 
 public class Main {
 
@@ -61,9 +62,110 @@ public class Main {
         System.out.println("\n=== Delete Product ===");
 
         inventory.removeProduct(103);
-            
+
         for (Product product : inventory.getAllProducts()) {
             System.out.println(product);
         }
+
+        System.out.println("\n=== Search Products ===");
+
+        for (Product product : inventory.searchProductsByName("MAC")) {
+        
+            System.out.println(product);
+        
+        }
+
+        System.out.println("\n=== Filter By Category ===");
+
+        for (Product product : inventory.filterProductsByCategory(Category.ELECTRONICS)) {
+        
+            System.out.println(product);
+        
+        }
+
+        System.out.println("\n=== Restock Product ===");
+
+        inventory.restockProduct(101, 10);
+
+        System.out.println(inventory.findProductById(101));
+
+        System.out.println("\n=== Sell Product ===");
+
+        inventory.sellProduct(101, 5);
+
+        System.out.println(inventory.findProductById(101));
+
+
+        System.out.println("\n=== Insufficient Stock Test ===");
+
+        try {
+            inventory.sellProduct(101, 100);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+
+        System.out.println(inventory.findProductById(101));
+
+        System.out.println("\n=== Sort By Name ===");
+
+        for (Product product : inventory.sortProductsByName()) {
+            System.out.println(product);
+        }
+
+        System.out.println("\n=== Sort By Price (Ascending) ===");
+
+        for (Product product : inventory.sortProductsByPrice(true)) {
+            System.out.println(product);
+        }
+
+        System.out.println("\n=== Sort By Quantity (Descending) ===");
+
+        for (Product product : inventory.sortProductsByQuantity(false)) {
+            System.out.println(product);
+        }
+        System.out.println("\n=== Invalid Restock Test ===");
+
+        try {
+            inventory.restockProduct(101, -5);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+
+        System.out.println("\n=== Invalid Sell Test ===");
+
+        try {
+            inventory.sellProduct(101, 0);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+
+        System.out.println("\n=== Invalid Search Test ===");
+
+        try {
+            inventory.searchProductsByName(" ");
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+
+        System.out.println("\n=== No Search Results Test ===");
+
+        System.out.println(inventory.searchProductsByName("Samsung"));
+
+        System.out.println("\n=== Invalid Category Test ===");
+
+        try {
+            inventory.filterProductsByCategory(null);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+
+
+
+
     }
+
+
+
+    
+    
 }

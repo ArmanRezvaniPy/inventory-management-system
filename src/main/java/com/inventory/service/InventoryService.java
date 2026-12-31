@@ -5,8 +5,10 @@ import com.inventory.model.Category;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.List;
+import java.util.Locale;
 import java.util.ArrayList;
 import java.math.BigDecimal;
+import java.util.Comparator;
 
 public class InventoryService {
     private final Map<Integer, Product> products;
@@ -86,5 +88,110 @@ public class InventoryService {
 
         return lowStockProducts;
     }
+
+    public List<Product> searchProductsByName (String keyword) {
+        if (keyword == null || keyword.isBlank()) {
+            throw new IllegalArgumentException("Search keyword cannot be null or blank.");
+        }
+
+        List <Product> matchingProducts = new ArrayList<>();
+
+        String searchKeyword = keyword.trim().toLowerCase(Locale.ROOT);
+
+        for (Product product : products.values()) {
+            if (product.getName().toLowerCase(Locale.ROOT).contains(searchKeyword)) {
+                matchingProducts.add(product);
+            }
+        }
+
+        return matchingProducts;
+    }
+
+    public List<Product> filterProductsByCategory(Category category) {
+
+    if (category == null) {
+        throw new IllegalArgumentException("Category cannot be null.");
+    }
+
+    List<Product> matchingProducts = new ArrayList<>();
+
+    for (Product product : products.values()) {
+
+        if (product.getCategory() == category) {
+            matchingProducts.add(product);
+        }
+    }
+
+    return matchingProducts;
+    }
+
+    public void restockProduct(int id, int amount) {
+
+        if (amount <= 0) {    
+            throw new IllegalArgumentException("Restock amount must be positive.");
+        }
+
+        Product product = findProductById(id);
+
+        int newQuantity = Math.addExact(product.getQuantity(), amount);
+
+        product.setQuantity(newQuantity);
+    }
+
+    public void sellProduct(int id, int amount) {
+
+        if (amount <= 0) {
+            throw new IllegalArgumentException("Sell amount must be positive.");
+        }
+
+        Product product = findProductById(id);
+
+        if (amount > product.getQuantity()) {
+            throw new IllegalArgumentException("Insufficient stock.");
+        }
+
+        product.setQuantity(product.getQuantity() - amount);
+    }
+
+    public List<Product> sortProductsByName () {
+        List<Product> sortedProducts = getAllProducts();   
+        
+        sortedProducts.sort(Comparator.comparing(Product :: getName, String.CASE_INSENSITIVE_ORDER));
+
+        return sortedProducts;
+    }
+
+    public List<Product> sortProductsByPrice(boolean ascending) {
+
+        List<Product> sortedProducts = getAllProducts();
+
+        Comparator<Product> comparator =
+            Comparator.comparing(Product::getPrice);
+
+        if (!ascending) {
+            comparator = comparator.reversed();
+        }
+
+        sortedProducts.sort(comparator);
+
+        return sortedProducts;
+    }   
+
+    public List<Product> sortProductsByQuantity(boolean ascending) {
+
+        List<Product> sortedProducts = getAllProducts();
+
+        Comparator<Product> comparator =
+            Comparator.comparingInt(Product::getQuantity);
+
+        if (!ascending) {
+            comparator = comparator.reversed();
+        }
+
+        sortedProducts.sort(comparator);
+
+        return sortedProducts;
+    }   
+    
 
 }
